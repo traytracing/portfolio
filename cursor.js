@@ -74,11 +74,7 @@
     let any = false;
     for (let k = 0; k < field.length; k++) if (field[k] > 0.004) { field[k] *= keep; any = true; } else field[k] = 0;
 
-    // over a scratch sheet the cursor lays no ink (the trail outside keeps fading as usual),
-    // and it doesn't connect the entry point to the exit point when it comes back
-    const hidden = document.documentElement.classList.contains("on-scratch");
-    if (hidden) { px = mx; py = my; }
-    else if (seen) {
+    if (seen) {
       // trail: stamp along the path since the last frame
       const dist = Math.hypot(mx - px, my - py), steps = Math.max(1, Math.ceil(dist / 3));
       const wob = 1 + 0.12 * Math.sin(t * 5.3) * Math.sin(t * 2.1);   // the blob breathes a little
@@ -124,7 +120,7 @@
       }
     }
     // a solid 3x3 core so the hotspot is exact
-    if (seen && !hidden) { g.fillStyle = "#fff"; g.fillRect(Math.round(mx + accX) - 1, Math.round(my + accY) - 1, 3, 3); }
+    if (seen) { g.fillStyle = "#fff"; g.fillRect(Math.round(mx + accX) - 1, Math.round(my + accY) - 1, 3, 3); }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
