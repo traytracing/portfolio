@@ -5,6 +5,8 @@ workers_dev = true
 
 [vars]
 ALLOWED_ORIGINS = "https://traytracing.me,https://www.traytracing.me"
+# hosts where this worker sits in front of the site and logs every request
+SITE_HOSTS = "traytracing.me,www.traytracing.me"
 
 [[d1_databases]]
 binding = "DB"
