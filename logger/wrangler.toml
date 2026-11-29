@@ -1,0 +1,12 @@
+name = "traytracing-log"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://traytracing.me,https://www.traytracing.me"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "traytracing-log"
+database_id = "0b8ab926-89a0-4495-acf0-6257a1e1c127"
