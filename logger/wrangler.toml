@@ -2,6 +2,11 @@ name = "traytracing-log"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+# every request to the site goes through the worker (the domain's DNS is on Cloudflare, proxied)
+routes = [
+  { pattern = "traytracing.me/*", zone_name = "traytracing.me" },
+  { pattern = "www.traytracing.me/*", zone_name = "traytracing.me" },
+]
 
 [vars]
 ALLOWED_ORIGINS = "https://traytracing.me,https://www.traytracing.me"
